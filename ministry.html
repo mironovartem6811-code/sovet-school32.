@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Министерство — Совет министров школы №32</title>
+<style>
+:root { --c1:#2e7d32; --c2:#a5d6a7; --cbg:#e8f5e9; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; color: #2b3a2d; background: #f4f9f4; line-height: 1.6; }
+
+.school-bar { background: #0d3d14; color: #e8f5e9; text-align: center; font-size: 14px; padding: 7px 15px; }
+
+header { background: linear-gradient(135deg, var(--c1), var(--c2)); padding: 14px 0; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+.header-inner { max-width: 1100px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.logo { color: #fff; font-size: 20px; font-weight: bold; text-decoration: none; }
+nav { display: flex; gap: 14px; flex-wrap: wrap; }
+nav a { color: #fff; text-decoration: none; font-size: 14px; opacity: 0.9; }
+nav a:hover, nav a.active { opacity: 1; font-weight: bold; text-decoration: underline; }
+.auth-buttons { display: flex; gap: 10px; align-items: center; }
+.user-greeting { color: #fff; font-weight: bold; font-size: 15px; }
+.btn-outline { background: transparent; color: #fff; border: 2px solid #fff; padding: 6px 16px; border-radius: 25px; cursor: pointer; font-size: 14px; font-weight: bold; transition: background 0.2s, color 0.2s; }
+.btn-outline:hover { background: #fff; color: var(--c1); }
+
+.hero { background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; text-align: center; padding: 60px 20px 50px; }
+.hero .badge-emoji { font-size: 64px; margin-bottom: 10px; }
+.hero h1 { font-size: 36px; margin-bottom: 12px; }
+.hero p { max-width: 620px; margin: 0 auto; font-size: 18px; opacity: 0.95; }
+
+section { max-width: 1000px; margin: 0 auto; padding: 55px 20px; }
+h2 { color: var(--c1); font-size: 32px; margin-bottom: 20px; text-align: center; }
+h2::after { content: ""; display: block; width: 70px; height: 4px; background: var(--c2); border-radius: 2px; margin: 12px auto 0; }
+.lead { text-align: center; max-width: 700px; margin: 0 auto 40px; font-size: 18px; }
+.hidden { display: none !important; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+.card { background: #fff; border-radius: 16px; padding: 26px 22px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+.card-icon { font-size: 40px; margin-bottom: 10px; }
+.card h3 { color: var(--c1); margin-bottom: 8px; font-size: 18px; }
+.card p { font-size: 14px; color: #55755a; }
+
+.mission-bg { background: linear-gradient(135deg, var(--cbg), #ffffff); border-radius: 20px; max-width: 1000px; margin: 0 auto; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px; text-align: center; }
+.stat-number { font-size: 38px; font-weight: bold; color: var(--c1); }
+.stat-text { margin-top: 6px; color: #55755a; font-size: 15px; }
+
+.ach-list { list-style: none; max-width: 680px; margin: 0 auto; }
+.ach-list li { background: #fff; margin-bottom: 12px; padding: 14px 20px; border-radius: 12px; border-left: 5px solid var(--c2); box-shadow: 0 2px 8px rgba(0,0,0,0.06); font-size: 16px; }
+
+.event-item { background: #fff; border-radius: 14px; padding: 16px 20px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; align-items: center; gap: 16px; }
+.event-date { background: var(--cbg); color: var(--c1); font-weight: bold; border-radius: 10px; padding: 8px 14px; text-align: center; min-width: 88px; }
+.event-date .d { font-size: 20px; }
+.event-date .m { font-size: 12px; }
+.event-body { flex: 1; }
+.event-title { font-weight: bold; color: var(--c1); }
+.event-note { font-size: 13px; color: #55755a; }
+.event-item.past { opacity: 0.55; }
+.event-item .row-actions { margin-left: 8px; }
+
+.locked-box { background: #fff; border: 2px dashed var(--c2); border-radius: 16px; padding: 45px 25px; text-align: center; max-width: 640px; margin: 0 auto; }
+.locked-box .lock-icon { font-size: 52px; margin-bottom: 15px; }
+.locked-box h3 { color: var(--c1); margin-bottom: 10px; font-size: 22px; }
+.locked-box p { color: #55755a; margin-bottom: 22px; }
+.locked-box .btn { display: inline-block; background: var(--c1); color: #fff; padding: 13px 30px; border-radius: 30px; text-decoration: none; font-weight: bold; margin: 0 6px; }
+
+.admin-panel { background: #fff; border-radius: 16px; padding: 18px 22px; margin-bottom: 25px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+.admin-panel h3 { color: var(--c1); margin-bottom: 8px; font-size: 18px; }
+.admin-panel p { font-size: 14px; color: #55755a; }
+.minister-panel { border-left: 5px solid #f9a825; }
+.btn-delete-big { background: #ffcdd2; color: #b71c1c; border: none; border-radius: 20px; padding: 10px 18px; font-weight: bold; cursor: pointer; margin-top: 8px; font-size: 14px; }
+.btn-delete-big:hover { opacity: 0.85; }
+
+.table-wrap { overflow-x: auto; background: #fff; border-radius: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); margin-bottom: 45px; }
+table { width: 100%; border-collapse: collapse; min-width: 560px; }
+thead { background: var(--c1); color: #fff; }
+th, td { padding: 12px 14px; text-align: left; }
+tbody tr:nth-child(even) { background: #f9faf9; }
+tbody tr:hover { background: var(--cbg); }
+tbody tr.row-minister { background: #fff8e1; box-shadow: inset 0 0 0 2px #f9a825; }
+.badge { display: inline-block; padding: 4px 12px; border-radius: 14px; font-size: 13px; font-weight: bold; }
+.badge-active { background: #c8e6c9; color: #1b5e20; }
+.badge-candidate { background: #fff9c4; color: #827717; }
+.badge-new { background: #fff9c4; color: #827717; }
+.badge-approved { background: #c8e6c9; color: #1b5e20; }
+.badge-rejected { background: #ffcdd2; color: #b71c1c; }
+.empty-note { text-align: center; color: #55755a; background: #fff; border-radius: 16px; padding: 30px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); margin-bottom: 45px; }
+.row-actions { white-space: nowrap; }
+.row-actions button { border: none; border-radius: 10px; padding: 6px 10px; margin-right: 5px; cursor: pointer; font-size: 13px; font-weight: bold; transition: opacity 0.2s; }
+.row-actions button:hover { opacity: 0.85; }
+.btn-approve { background: #c8e6c9; color: #1b5e20; }
+.btn-role { background: #e3f2fd; color: #1565c0; }
+.btn-minister { background: #ffe082; color: #5d4037; }
+.btn-remove { background: #efebe9; color: #4e342e; }
+.btn-reject { background: #ffe0b2; color: #e65100; }
+.btn-delete { background: #ffcdd2; color: #b71c1c; }
+
+.form-box { background: #fff; border-radius: 16px; padding: 30px 25px; max-width: 640px; margin: 0 auto 45px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+.form-box label { display: block; font-weight: bold; color: var(--c1); margin-bottom: 6px; font-size: 15px; }
+.form-box input { width: 100%; padding: 12px 14px; margin-bottom: 16px; border: 1.5px solid var(--c2); border-radius: 10px; font-size: 15px; outline: none; font-family: inherit; }
+.form-box input:focus { border-color: var(--c1); }
+.btn-main { display: block; width: 100%; background: var(--c1); color: #fff; border: none; padding: 14px; border-radius: 30px; font-size: 16px; font-weight: bold; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+.btn-main:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.2); }
+.form-error { color: #b71c1c; font-size: 14px; margin-bottom: 12px; text-align: center; min-height: 18px; }
+
+footer { background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; text-align: center; padding: 25px 20px; margin-top: 30px; }
+
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; justify-content: center; align-items: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: #fff; border-radius: 18px; padding: 35px 30px; width: 90%; max-width: 400px; position: relative; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.25); }
+.modal h3 { color: var(--c1); margin-bottom: 10px; font-size: 24px; }
+.modal .modal-sub { color: #55755a; margin-bottom: 20px; font-size: 15px; }
+.modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 24px; cursor: pointer; color: #7a9a7e; }
+
+@media (max-width: 640px) {
+  .header-inner { justify-content: center; text-align: center; }
+  nav { justify-content: center; }
+  .event-item { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<div class="school-bar">🏫 МБОУ «Школа №32» · г. Севастополь · Ученическое самоуправление</div>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" id="logoText" href="index.html">🌿 Министерство экологии</a>
+    <nav id="minNav">
+      <a href="index.html">Главная</a>
+      <a href="ministry.html?m=eco" data-key="eco">🌿 Экология</a>
+      <a href="ministry.html?m=sport" data-key="sport">⚽ Спорт</a>
+      <a href="ministry.html?m=media" data-key="media">📺 Медиа</a>
+      <a href="ministry.html?m=baby" data-key="baby">🧒 Малыш</a>
+      <a href="ministry.html?m=order" data-key="order">📋 Порядок</a>
+      <a href="ministry.html?m=culture" data-key="culture">🎭 Культура</a>
+    </nav>
+    <div class="auth-buttons" id="authButtons">
+      <a href="index.html" class="btn-outline" style="text-decoration:none;">Войти</a>
+    </div>
+    <div class="auth-buttons hidden" id="userButtons">
+      <span class="user-greeting" id="userName"></span>
+      <button class="btn-outline" onclick="logout()">Выйти</button>
+    </div>
+  </div>
+</header>
+
+<!-- БАННЕР -->
+<div class="hero">
+  <div class="badge-emoji" id="heroEmoji">🌿</div>
+  <h1 id="heroTitle">Министерство экологии</h1>
+  <p id="heroTagline"></p>
+</div>
+
+<!-- О МИНИСТЕРСТВЕ -->
+<section id="about">
+  <h2>О министерстве</h2>
+  <p class="lead" id="aboutText"></p>
+  <div class="cards" id="dutiesCards"></div>
+</section>
+
+<!-- СТАТИСТИКА -->
+<section id="stats" class="mission-bg">
+  <h2>Статистика</h2>
+  <div class="stats">
+    <div>
+      <div class="stat-number" id="statMembers">0</div>
+      <div class="stat-text">участников в министерстве</div>
+    </div>
+    <div>
+      <div class="stat-number" id="statEvents">0</div>
+      <div class="stat-text">мероприятий в календаре</div>
+    </div>
+    <div>
+      <div class="stat-number" id="statRequests">0</div>
+      <div class="stat-text">заявок поступило</div>
+    </div>
+  </div>
+</section>
+
+<!-- ДОСТИЖЕНИЯ -->
+<section id="achievements">
+  <h2>Наши достижения</h2>
+  <ul class="ach-list" id="achList"></ul>
+</section>
+
+<!-- КАЛЕНДАРЬ МЕРОПРИЯТИЙ -->
+<section id="events">
+  <h2>Календарь мероприятий</h2>
+  <p class="lead" id="eventsLead">Планы и события министерства.</p>
+
+  <div class="admin-panel hidden" id="eventsAdminPanel">
+    <h3>📅 Добавить мероприятие</h3>
+    <p>Мероприятие появится в календаре и будет видно всем посетителям сайта.</p>
+    <div class="form-error" id="eventError"></div>
+    <form onsubmit="addEvent(event)">
+      <label for="evTitle">Название мероприятия</label>
+      <input type="text" id="evTitle" placeholder="Например, Субботник во дворе школы" required>
+      <label for="evDate">Дата</label>
+      <input type="date" id="evDate" required>
+      <button type="submit" class="btn-main">Добавить в календарь</button>
+    </form>
+  </div>
+
+  <div id="eventsList"></div>
+  <div class="empty-note" id="eventsEmpty">
+    Мероприятий пока нет.
+  </div>
+</section>
+
+<!-- УЧАСТНИКИ -->
+<section id="members">
+  <h2 id="membersTitle">Участники</h2>
+  <p class="lead" id="membersLead">Команда министерства.</p>
+
+  <div class="locked-box" id="membersLocked">
+    <div class="lock-icon">🔒</div>
+    <h3>Раздел только для участников</h3>
+    <p>Список участников доступен зарегистрированным пользователям. Войдите на главной странице.</p>
+    <a class="btn" href="index.html">Войти / Зарегистрироваться</a>
+  </div>
+
+  <div class="hidden" id="membersArea">
+    <div class="admin-panel hidden" id="membersAdminPanel">
+      <h3>👑 Панель администратора</h3>
+      <p>Можно принять кандидата (✅), сменить роль (✏️), назначить или снять министра (👑), вывести участника из министерства (🚪), удалить аккаунт (🗑️) — а также удалить все аккаунты сразу кнопкой ниже. Внизу — список исключённых.</p>
+      <button class="btn-delete-big" onclick="deleteAllAccounts()">🗑️ Удалить ВСЕ аккаунты (кроме моего)</button>
+    </div>
+    <div class="admin-panel minister-panel hidden" id="membersMinisterPanel">
+      <h3>🏛 Панель министра</h3>
+      <p>Вы — министр этого министерства. Управление участниками доступно только администратору, а заявки вы принимаете ниже.</p>
+    </div>
+    <div class="table-wrap hidden" id="membersWrap">
+      <table>
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Имя и фамилия</th>
+            <th>Класс</th>
+            <th>Роль</th>
+            <th>Статус</th>
+            <th class="hidden" id="membersAdminCol">Управление</th>
+          </tr>
+        </thead>
+        <tbody id="membersBody"></tbody>
+      </table>
+    </div>
+    <div class="empty-note hidden" id="membersEmpty">
+      В этом министерстве пока нет зарегистрированных участников. Зарегистрируйтесь на главной странице!
+    </div>
+
+    <div class="hidden" id="excludedArea">
+      <h3 style="color:var(--c1); margin-bottom:16px;">🚪 Исключённые из министерств</h3>
+      <p style="font-size:14px; color:#55755a; margin-bottom:16px;">Эти ученики больше не состоят ни в одном министерстве. Их можно удалить из системы совсем.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Имя и фамилия</th>
+              <th>Класс</th>
+              <th>Почта</th>
+              <th>Управление</th>
+            </tr>
+          </thead>
+          <tbody id="excludedBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ЗАЯВКИ -->
+<section id="requests">
+  <h2 id="requestsTitle">Заявки</h2>
+  <p class="lead" id="requestsLead">Подайте заявку, и министерство её рассмотрит.</p>
+
+  <div class="locked-box" id="requestsLocked">
+    <div class="lock-icon">🔒</div>
+    <h3>Раздел только для участников</h3>
+    <p>Подавать и смотреть заявки могут зарегистрированные пользователи. Войдите на главной странице.</p>
+    <a class="btn" href="index.html">Войти / Зарегистрироваться</a>
+  </div>
+
+  <div class="hidden" id="requestsArea">
+    <div class="admin-panel hidden" id="requestsAdminPanel">
+      <h3>👑 Панель администратора</h3>
+      <p>В таблице заявок вы можете принять заявку (✅), отклонить (✖️) или удалить её (🗑️).</p>
+    </div>
+    <div class="admin-panel minister-panel hidden" id="requestsMinisterPanel">
+      <h3>🏛 Панель министра</h3>
+      <p>Вы — министр этого министерства: можете принять заявку (✅) или отклонить её (✖️). Удаление заявок доступно только администратору.</p>
+    </div>
+
+    <div class="form-box">
+      <h3 style="color:var(--c1); margin-bottom:16px;">Подать заявку</h3>
+      <div class="form-error" id="formError"></div>
+      <form onsubmit="submitRequest(event)">
+        <label for="reqSurname">Фамилия</label>
+        <input type="text" id="reqSurname" required>
+        <label for="reqName">Имя</label>
+        <input type="text" id="reqName" required>
+        <label for="reqClass">Класс</label>
+        <input type="text" id="reqClass" placeholder="Например, 10Б" required>
+        <button type="submit" class="btn-main">Отправить заявку</button>
+      </form>
+    </div>
+
+    <h3 style="color:var(--c1); margin-bottom:16px;">Заявки</h3>
+    <div class="table-wrap hidden" id="requestsWrap">
+      <table>
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Фамилия</th>
+            <th>Имя</th>
+            <th>Класс</th>
+            <th>Дата</th>
+            <th>Статус</th>
+            <th class="hidden" id="requestsAdminCol">Управление</th>
+          </tr>
+        </thead>
+        <tbody id="requestsBody"></tbody>
+      </table>
+    </div>
+    <div class="empty-note" id="requestsEmpty">
+      Заявок пока нет. Подайте первую!
+    </div>
+  </div>
+</section>
+
+<footer id="pageFooter">
+  © 2026 Совет министров школы №32 · Зам. министра: Миронов Артём Владимирович
+</footer>
+
+<!-- Модальное окно: Спасибо -->
+<div class="modal-overlay" id="okModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('okModal')">✕</button>
+    <h3>Готово!</h3>
+    <p class="modal-sub" id="okText"></p>
+    <button class="btn-main" onclick="closeModal('okModal')">Закрыть</button>
+  </div>
+</div>
+
+<script src="db.js"></script>
+<script>
+var ADMIN_EMAIL = 'mironovartem6811@gmail.com';
+
+var MIN = {
+  eco: {
+    name: 'Министерство экологии', emoji: '🌿',
+    color: '#2e7d32', light: '#a5d6a7', bg: '#e8f5e9',
+    tagline: 'Заботимся о природе школы №32',
+    about: 'Мы — команда учеников, которые превращают заботу о природе в конкретные дела: от сбора макулатуры до посадки деревьев. Наша цель — чтобы в школе отходы сортировались, вода и свет не тратились зря, а во дворе было зелено и чисто.',
+    duties: [
+      { icon: '📦', title: 'Сбор макулатуры', text: 'Организуем регулярный сбор бумаги и сдаём её на переработку.' },
+      { icon: '♻️', title: 'Сортировка отходов', text: 'Ставим контейнеры и учим школу разделять мусор.' },
+      { icon: '🌳', title: 'Озеленение', text: 'Сажаем деревья и ухаживаем за пришкольным участком.' },
+      { icon: '💧', title: 'Экономия ресурсов', text: 'Следим за водой и светом, напоминаем о бережности.' }
+    ],
+    achievements: [
+      'Собрано и сдано на переработку 50 кг макулатуры',
+      'Посажено 25 деревьев на пришкольном участке',
+      'Проведено 3 школьных субботника',
+      'Установлены контейнеры для раздельного сбора в столовой'
+    ],
+    reqTitle: 'Заявки на сбор макулатуры 📦',
+    reqLead: 'Сдаёте макулатуру — подайте заявку, и министерство организует вывоз и передаст бумагу на переработку.'
+  },
+  sport: {
+    name: 'Министерство спорта', emoji: '⚽',
+    color: '#e65100', light: '#ffcc80', bg: '#fff3e0',
+    tagline: 'Спорт — это жизнь школы',
+    about: 'Мы делаем спорт доступным и весёлым для каждого класса: турниры по футболу и волейболу, дни здоровья, весёлые старты для младших. Наша задача — чтобы каждый нашёл свою игру и команду.',
+    duties: [
+      { icon: '🏆', title: 'Турниры между классами', text: 'Футбол, волейбол, пионербол — кубки и рейтинги.' },
+      { icon: '🏃', title: 'Дни здоровья', text: 'Зарядки, эстафеты и спортивные праздники.' },
+      { icon: '🤸', title: 'Весёлые старты', text: 'Игры и эстафеты для начальных классов.' },
+      { icon: '🧗', title: 'Новые активности', text: 'Придумываем и пробуем новые виды спорта.' }
+    ],
+    achievements: [
+      'Проведено 5 турниров между классами',
+      'Организован осенний кросс школы',
+      'Собрана сборная школы для районных соревнований'
+    ],
+    reqTitle: 'Заявки на участие в соревнованиях 🏆',
+    reqLead: 'Хотите участвовать в турнире или предложить соревнование — подайте заявку, и спортминистерство всё организует.'
+  },
+  media: {
+    name: 'Министерство медиа', emoji: '📺',
+    color: '#6a1b9a', light: '#ce93d8', bg: '#f3e5f5',
+    tagline: 'Рассказываем школе о школе',
+    about: 'Мы — голос школы: ведём газету, снимаем видео с событий, ведём фотоархив и рассказываем о достижениях учеников. Если в школе что-то интересное произошло — об этом узнают благодаря нам.',
+    duties: [
+      { icon: '📰', title: 'Школьная газета', text: 'Статьи, интервью, рубрики и конкурсы.' },
+      { icon: '📸', title: 'Фото и видео', text: 'Съёмка мероприятий и монтаж репортажей.' },
+      { icon: '📣', title: 'Анонсы', text: 'Объявления о событиях школы на стендах и в сети.' },
+      { icon: '🎤', title: 'Интервью', text: 'Берём интервью у учителей и учеников.' }
+    ],
+    achievements: [
+      'Вышло 4 номера школьной газеты',
+      'Снят репортаж с последней линейки',
+      'Создан фотоархив школьных событий'
+    ],
+    reqTitle: 'Идеи и заявки для публикаций 📰',
+    reqLead: 'Есть новость, идея для статьи или репортажа — подайте заявку, и медиаминистерство возьмётся.'
+  },
+  baby: {
+    name: 'Министерство малышей', emoji: '🧒',
+    color: '#d81b60', light: '#f8bbd0', bg: '#fce4ec',
+    tagline: 'Старшие — младшим: дружба и помощь',
+    about: 'Мы дружим с начальными классами: проводим для малышей игры и праздники, помогаем адаптироваться первоклассникам и шефствуем над младшими классами. Быть примером для малышей — почётная задача.',
+    duties: [
+      { icon: '🎈', title: 'Праздники для малышей', text: 'Новый год, выпускной в 4 классе, игровые программы.' },
+      { icon: '🤝', title: 'Шефство', text: 'Каждый старший класс берёт шефство над младшим.' },
+      { icon: '🎲', title: 'Игровые перемены', text: 'Настольные игры и подвижные игры на переменах.' },
+      { icon: '📚', title: 'Помощь в учёбе', text: 'Помогаем первоклассникам освоиться в школе.' }
+    ],
+    achievements: [
+      'Проведён праздник «Посвящение в первоклассники»',
+      'Организованы игровые перемены для 1–2 классов',
+      'Каждый младший класс получил шефа из старших'
+    ],
+    reqTitle: 'Заявки на помощь младшим классам 🎈',
+    reqLead: 'Нужна помощь с игрой, конкурсом или праздником для малышей — подайте заявку.'
+  },
+  order: {
+    name: 'Министерство порядка', emoji: '📋',
+    color: '#1565c0', light: '#90caf9', bg: '#e3f2fd',
+    tagline: 'Порядок — основа хорошей школы',
+    about: 'Мы следим за тем, чтобы в школе было чисто, спокойно и организованно: составляем графики дежурств, проверяем сохранность учебников и помогаем разрешать конфликты на переменах.',
+    duties: [
+      { icon: '🕒', title: 'Графики дежурства', text: 'Составляем и контролируем дежурство по школе и классам.' },
+      { icon: '🧹', title: 'Чистота', text: 'Организуем генеральные уборки и следим за порядком.' },
+      { icon: '📗', title: 'Учебники', text: 'Учёт и сохранность учебного фонда.' },
+      { icon: '⚖️', title: 'Порядок на переменах', text: 'Помогаем избегать беготни и конфликтов.' }
+    ],
+    achievements: [
+      'Составлен график дежурства на учебный год',
+      'Проведена генеральная уборка во всех кабинетах',
+      'Налажен учёт выдачи учебников'
+    ],
+    reqTitle: 'Заявки на дежурство 🕒',
+    reqLead: 'Нужно организовать дежурство по школе или в кабинете — подайте заявку.'
+  },
+  culture: {
+    name: 'Министерство культуры', emoji: '🎭',
+    color: '#b71c1c', light: '#ef9a9a', bg: '#ffebee',
+    tagline: 'Творчество и праздники — сердце школы',
+    about: 'Мы делаем школу ярче: концерты к праздникам, творческие вечера, конкурсы талантов и тематические недели. Здесь раскрываются вокалисты, танцоры, актёры и художники школы.',
+    duties: [
+      { icon: '🎤', title: 'Концерты', text: 'Праздничные концерты и номера к линейкам.' },
+      { icon: '🎭', title: 'Театр', text: 'Постановки и спектакли силами учеников.' },
+      { icon: '🖼️', title: 'Конкурсы', text: 'Конкурсы талантов, рисунков и проектов.' },
+      { icon: '🎊', title: 'Тематические недели', text: 'Недели музыки, кино и творчества.' }
+    ],
+    achievements: [
+      'Проведён новогодний концерт',
+      'Организован конкурс талантов «Минута славы»',
+      'Поставлен спектакль ко Дню учителя'
+    ],
+    reqTitle: 'Заявки на участие в мероприятиях 🎤',
+    reqLead: 'Хотите выступить на концерте или помочь с праздником — подайте заявку.'
+  }
+};
+
+var MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+
+var params = new URLSearchParams(window.location.search);
+var KEY = params.get('m') || 'eco';
+var CFG = MIN[KEY] || MIN.eco;
+
+function currentEmailRaw() { return localStorage.getItem('ecoEmail'); }
+function isAdmin() { return !!currentEmailRaw() && currentEmailRaw().toLowerCase() === ADMIN_EMAIL; }
+function userMinistry(u) { return u.ministry || 'eco'; }
+
+function splitFullName(full) {
+  var parts = full.trim().split(/\s+/);
+  if (parts.length >= 2) return { surname: parts[0], name: parts.slice(1).join(' ') };
+  return { surname: parts[0] || '', name: '' };
+}
+
+function refreshAll() {
+  loadDB(function(db) {
+    renderStats(db);
+    renderEvents(db);
+    renderMembers(db);
+    renderExcluded(db);
+    renderRequests(db);
+  });
+}
+
+function fmtDate(iso) {
+  var p = iso.split('-');
+  return { d: Number(p[2]), m: MONTHS[Number(p[1]) - 1] };
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  document.documentElement.style.setProperty('--c1', CFG.color);
+  document.documentElement.style.setProperty('--c2', CFG.light);
+  document.documentElement.style.setProperty('--cbg', CFG.bg);
+  document.title = CFG.name + ' — Совет министров школы №32';
+  document.getElementById('logoText').textContent = CFG.emoji + ' ' + CFG.name;
+  document.getElementById('heroEmoji').textContent = CFG.emoji;
+  document.getElementById('heroTitle').textContent = CFG.name;
+  document.getElementById('heroTagline').textContent = CFG.tagline;
+  document.getElementById('aboutText').textContent = CFG.about;
+  document.getElementById('membersTitle').textContent = 'Участники ' + CFG.emoji;
+  document.getElementById('membersLead').textContent = 'Команда ' + CFG.name.toLowerCase() + '. ' + CFG.tagline + '.';
+  document.getElementById('requestsTitle').textContent = CFG.reqTitle;
+  document.getElementById('requestsLead').textContent = CFG.reqLead;
+
+  var cardsHtml = '';
+  CFG.duties.forEach(function(d) {
+    cardsHtml += '<div class="card"><div class="card-icon">' + d.icon + '</div><h3>' + d.title + '</h3><p>' + d.text + '</p></div>';
+  });
+  document.getElementById('dutiesCards').innerHTML = cardsHtml;
+
+  var achHtml = '';
+  CFG.achievements.forEach(function(a) { achHtml += '<li>🏅 ' + a + '</li>'; });
+  document.getElementById('achList').innerHTML = achHtml;
+
+  document.querySelectorAll('#minNav a[data-key]').forEach(function(a) {
+    if (a.getAttribute('data-key') === KEY) a.classList.add('active');
+  });
+
+  var email = currentEmailRaw();
+  if (email) {
+    loadDB(function(db) {
+      var user = db.users.find(function(u) { return u.email.toLowerCase() === email.toLowerCase(); });
+      document.getElementById('membersLocked').classList.add('hidden');
+      document.getElementById('requestsLocked').classList.add('hidden');
+      document.getElementById('membersArea').classList.remove('hidden');
+      document.getElementById('requestsArea').classList.remove('hidden');
+      document.getElementById('userButtons').classList.remove('hidden');
+      document.getElementById('authButtons').classList.add('hidden');
+      document.getElementById('userName').textContent = ((isAdmin() || (user && user.role === 'Министр')) ? '👑 ' : '') + (user ? user.name : '');
+      if (user) {
+        var fio = splitFullName(user.name);
+        document.getElementById('reqSurname').value = fio.surname;
+        document.getElementById('reqName').value = fio.name;
+        document.getElementById('reqClass').value = user.class;
+      }
+      if (isAdmin()) {
+        document.getElementById('membersAdminPanel').classList.remove('hidden');
+        document.getElementById('membersAdminCol').classList.remove('hidden');
+        document.getElementById('requestsAdminPanel').classList.remove('hidden');
+        document.getElementById('requestsAdminCol').classList.remove('hidden');
+        document.getElementById('excludedArea').classList.remove('hidden');
+        document.getElementById('eventsAdminPanel').classList.remove('hidden');
+      } else if (user && user.role === 'Министр' && userMinistry(user) === KEY) {
+        document.getElementById('membersMinisterPanel').classList.remove('hidden');
+        document.getElementById('requestsMinisterPanel').classList.remove('hidden');
+        document.getElementById('requestsAdminCol').classList.remove('hidden');
+        document.getElementById('eventsAdminPanel').classList.remove('hidden');
+      }
+      renderStats(db);
+      renderEvents(db);
+      renderMembers(db);
+      renderExcluded(db);
+      renderRequests(db);
+    });
+  } else {
+    loadDB(function(db) {
+      renderStats(db);
+      renderEvents(db);
+    });
+  }
+});
+
+// --- Статистика ---
+function renderStats(db) {
+  document.getElementById('statMembers').textContent = db.users.filter(function(u) { return userMinistry(u) === KEY; }).length;
+  document.getElementById('statEvents').textContent = db.events.filter(function(e) { return e.ministry === KEY; }).length;
+  document.getElementById('statRequests').textContent = db.requests.filter(function(r) { return (r.ministry || 'eco') === KEY; }).length;
+}
+
+// --- Календарь мероприятий ---
+function renderEvents(db) {
+  var today = new Date();
+  var todayIso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+  var events = db.events.filter(function(e) { return e.ministry === KEY; });
+  events.sort(function(a, b) { return a.date < b.date ? -1 : 1; });
+
+  var wrap = document.getElementById('eventsList');
+  var empty = document.getElementById('eventsEmpty');
+  wrap.innerHTML = '';
+  if (events.length === 0) {
+    empty.classList.remove('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+  events.forEach(function(e, i) {
+    var globalIdx = db.events.indexOf(e);
+    var d = fmtDate(e.date);
+    var past = e.date < todayIso;
+    var div = document.createElement('div');
+    div.className = 'event-item' + (past ? ' past' : '');
+    var del = isAdmin() ? '<div class="row-actions"><button class="btn-delete" onclick="deleteEvent(' + globalIdx + ')">🗑️</button></div>' : '';
+    div.innerHTML = '<div class="event-date"><div class="d">' + d.d + '</div><div class="m">' + d.m + '</div></div>' +
+      '<div class="event-body"><div class="event-title">' + (past ? '✅ ' : '📌 ') + e.title + '</div><div class="event-note">' + (past ? 'Мероприятие уже прошло' : 'Предстоит') + '</div></div>' + del;
+    wrap.appendChild(div);
+  });
+}
+
+function addEvent(event) {
+  event.preventDefault();
+  var title = document.getElementById('evTitle').value.trim();
+  var date = document.getElementById('evDate').value;
+  var errorBox = document.getElementById('eventError');
+  errorBox.textContent = '';
+  if (!title || !date) { errorBox.textContent = 'Заполните название и дату.'; return; }
+  loadDB(function(db) {
+    db.events.push({ ministry: KEY, title: title, date: date, author: currentEmailRaw() || '' });
+    saveDB(db, function() {
+      document.getElementById('evTitle').value = '';
+      document.getElementById('evDate').value = '';
+      refreshAll();
+      document.getElementById('okText').textContent = 'Мероприятие добавлено в календарь!';
+      openModal('okModal');
+    });
+  });
+}
+
+function deleteEvent(i) {
+  if (!isAdmin()) return;
+  loadDB(function(db) {
+    if (db.events[i] && confirm('Удалить мероприятие «' + db.events[i].title + '» из календаря?')) {
+      db.events.splice(i, 1);
+      saveDB(db, refreshAll);
+    }
+  });
+}
+
+// --- Таблица участников (только этого министерства) ---
+function renderMembers(db) {
+  var users = db.users.filter(function(u) { return userMinistry(u) === KEY; });
+  var tbody = document.getElementById('membersBody');
+  var wrap = document.getElementById('membersWrap');
+  var emptyNote = document.getElementById('membersEmpty');
+  tbody.innerHTML = '';
+  if (users.length === 0) {
+    wrap.classList.add('hidden');
+    emptyNote.classList.remove('hidden');
+    return;
+  }
+  wrap.classList.remove('hidden');
+  emptyNote.classList.add('hidden');
+  var admin = isAdmin();
+  users.forEach(function(u, i) {
+    var tr = document.createElement('tr');
+    var globalIdx = db.users.indexOf(u);
+    var statusBadge = u.status === 'Активный'
+      ? '<span class="badge badge-active">Активный</span>'
+      : '<span class="badge badge-candidate">Кандидат</span>';
+    if (u.role === 'Министр') tr.classList.add('row-minister');
+    var roleText = u.role === 'Министр' ? '👑 Министр' : u.role;
+    var actions = '';
+    if (admin && u.email.toLowerCase() !== ADMIN_EMAIL) {
+      actions = '<div class="row-actions">';
+      if (u.status !== 'Активный') actions += '<button class="btn-approve" onclick="approveMember(' + globalIdx + ')">✅ Принять</button>';
+      actions += '<button class="btn-role" onclick="editRole(' + globalIdx + ')">✏️ Роль</button>';
+      if (u.role === 'Министр') {
+        actions += '<button class="btn-minister" onclick="setMinister(' + globalIdx + ', false)">👑 Снять министра</button>';
+      } else {
+        actions += '<button class="btn-minister" onclick="setMinister(' + globalIdx + ', true)">👑 Сделать министром</button>';
+      }
+      actions += '<button class="btn-remove" onclick="removeFromMinistry(' + globalIdx + ')">🚪 Вывести</button>';
+      actions += '<button class="btn-delete" onclick="deleteMember(' + globalIdx + ')">🗑️</button>';
+      actions += '</div>';
+    }
+    tr.innerHTML = '<td>' + (i + 1) + '</td><td>' + u.name + '</td><td>' + u.class + '</td><td>' + roleText + '</td><td>' + statusBadge + '</td><td>' + actions + '</td>';
+    tbody.appendChild(tr);
+  });
+}
+
+// --- Исключённые из министерств (только для админа) ---
+function renderExcluded(db) {
+  if (!isAdmin()) { document.getElementById('excludedArea').classList.add('hidden'); return; }
+  var excluded = db.users.filter(function(u) { return (u.ministry || 'eco') === 'none'; });
+  var tbody = document.getElementById('excludedBody');
+  tbody.innerHTML = '';
+  if (excluded.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#55755a;">Исключённых нет — все зарегистрированные ученики в министерствах.</td></tr>';
+    return;
+  }
+  excluded.forEach(function(u, i) {
+    var globalIdx = db.users.indexOf(u);
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + (i + 1) + '</td><td>' + u.name + '</td><td>' + u.class + '</td><td>' + u.email + '</td>' +
+      '<td><div class="row-actions"><button class="btn-delete" onclick="deleteExcluded(' + globalIdx + ')">🗑️ Удалить аккаунт</button></div></td>';
+    tbody.appendChild(tr);
+  });
+}
+
+function approveMember(i) {
+  if (!isAdmin()) return;
+  loadDB(function(db) {
+    if (db.users[i]) { db.users[i].status = 'Активный'; saveDB(db, refreshAll); }
+  });
+}
+
+function setMinister(i, make) {
+  if (!isAdmin()) return;
+  loadDB(function(db) {
+    if (!db.users[i]) return;
+    if (db.users[i].email.toLowerCase() === ADMIN_EMAIL) return;
+    if (make) {
+      db.users[i].role = 'Министр';
+      db.users[i].status = 'Активный';
+      saveDB(db, function() {
+        refreshAll();
+        document.getElementById('okText').textContent = (db.users[i] ? db.users[i].name : 'Участник') + ' назначен министром этого министерства.';
+        openModal('okModal');
+      });
+    } else {
+      db.users[i].role = 'Участник';
+      saveDB(db, refreshAll);
+    }
+  });
+}
+
+function removeFromMinistry(i) {
+  if (!isAdmin()) return;
+  loadDB(function(db) {
+    if (!db.users[i]) return;
+    if (db.users[i].email.toLowerCase() === ADMIN_EMAIL) return;
+    if (!confirm('Вывести ' + db.users[i].name + ' из министерства? Аккаунт останется, но он пропадёт из таблицы участников.')) return;
+    db.users[i].ministry = 'none';
+    if (db.users[i].role === 'Министр') db.users[i].role = 'Участник';
+    saveDB(db, function() {
+      refreshAll();
+      document.getElementById('okText').textContent = 'Участник выведен из министерства. Он появился в списке «Исключённые».';
+      openModal('okModal');
+    });
+  });
+}
+
+function deleteExcluded(i) {
+  if (!isAdmin()) return;
+  loadDB(function(db) {
+    if (db.users[i] && db.users[i].email.toLowerCase() !== ADMIN_EMAIL && confirm('Удалить аккаунт ' + db.users[i].name + ' совсем?')) {
+      db.users.splice(i, 1);
+      saveDB(db, refreshAll);
+    }
+  });
+}
+
+function editRole(i) {
+  if (!isAdmin()) return;
+  loadDB(function(db) {
+    if (db.users[i] && db.users[i].email.toLowerCase() !== ADMIN_EMAIL) {
+      var newRole = prompt('Новая роль для ' + db.users[i].name + ' (кроме «Министр» — её ставят кнопкой 👑):', db.users[i].role === 'Министр' ? 'Участник' : db.users[i].role);
+      if (newRole !== null && newRole.trim() !== '' && newRole.trim() !== 'Министр') {
+        db.users[i].role = newRole.trim();
+        saveDB(db, refreshAll);
+      }
+    }
+  });
+}
+
+function deleteMember(i) {
+  if (!isAdmin()) return;
+  loadDB(function(db) {
+    if (db.users[i] && db.users[i].email.toLowerCase() !== ADMIN_EMAIL && confirm('Удалить аккаунт ' + db.users[i].name + ' совсем?')) {
+      db.users.splice(i, 1);
+      saveDB(db, refreshAll);
+    }
+  });
+}
+
+function deleteAllAccounts() {
+  if (!isAdmin()) return;
+  if (!confirm('Удалить ВСЕ аккаунты, кроме вашего? Это действие необратимо.')) return;
+  if (!confirm('Точно удалить? Все участники исчезнут из всех министерств.')) return;
+  loadDB(function(db) {
+    db.users = db.users.filter(function(u) { return u.email.toLowerCase() === ADMIN_EMAIL; });
+    saveDB(db, function() {
+      refreshAll();
+      document.getElementById('okText').textContent = 'Все аккаунты удалены, кроме вашего.';
+      openModal('okModal');
+    });
+  });
+}
+
+// --- Заявки (только этого министерства) ---
+function renderRequests(db) {
+  var requests = db.requests.filter(function(r) { return (r.ministry || 'eco') === KEY; });
+  var tbody = document.getElementById('requestsBody');
+  var wrap = document.getElementById('requestsWrap');
+  var emptyNote = document.getElementById('requestsEmpty');
+  tbody.innerHTML = '';
+  if (requests.length === 0) {
+    wrap.classList.add('hidden');
+    emptyNote.classList.remove('hidden');
+    return;
+  }
+  wrap.classList.remove('hidden');
+  emptyNote.classList.add('hidden');
+  var admin = isAdmin();
+  var user = db.users.find(function(u) { return currentEmailRaw() && u.email.toLowerCase() === currentEmailRaw().toLowerCase(); });
+  var minister = !!user && user.role === 'Министр' && userMinistry(user) === KEY;
+  requests.forEach(function(r, i) {
+    var tr = document.createElement('tr');
+    var globalIdx = db.requests.indexOf(r);
+    var badge = r.status === 'Принята'
+      ? '<span class="badge badge-approved">Принята</span>'
+      : r.status === 'Отклонена'
+        ? '<span class="badge badge-rejected">Отклонена</span>'
+        : '<span class="badge badge-new">Новая</span>';
+    var actions = '';
+    if (admin || minister) {
+      actions = '<div class="row-actions">';
+      if (r.status !== 'Принята') actions += '<button class="btn-approve" onclick="approveRequest(' + globalIdx + ')">✅ Принять</button>';
+      if (r.status !== 'Отклонена') actions += '<button class="btn-reject" onclick="rejectRequest(' + globalIdx + ')">✖️ Отклонить</button>';
+      if (admin) actions += '<button class="btn-delete" onclick="deleteRequest(' + globalIdx + ')">🗑️</button>';
+      actions += '</div>';
+    }
+    tr.innerHTML = '<td>' + (i + 1) + '</td><td>' + r.surname + '</td><td>' + r.name + '</td><td>' + r.class + '</td><td>' + r.date + '</td><td>' + badge + '</td><td>' + actions + '</td>';
+    tbody.appendChild(tr);
+  });
+}
+
+function submitRequest(event) {
+  event.preventDefault();
+  var surname = document.getElementById('reqSurname').value.trim();
+  var name = document.getElementById('reqName').value.trim();
+  var cls = document.getElementById('reqClass').value.trim();
+  var errorBox = document.getElementById('formError');
+  errorBox.textContent = '';
+  if (!surname || !name || !cls) {
+    errorBox.textContent = 'Заполните все поля.';
+    return;
+  }
+  loadDB(function(db) {
+    var now = new Date();
+    var dateStr = now.toLocaleDateString('ru-RU') + ' ' + now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0');
+    db.requests.push({ surname: surname, name: name, class: cls, date: dateStr, ministry: KEY, email: currentEmailRaw() || '', status: 'Новая' });
+    saveDB(db, function() {
+      refreshAll();
+      document.getElementById('okText').textContent = 'Заявка отправлена! ' + CFG.name + ' её рассмотрит.';
+      openModal('okModal');
+    });
+  });
+}
+
+function approveRequest(i) {
+  loadDB(function(db) {
+    if (!db.requests[i]) return;
+    var user = db.users.find(function(u) { return currentEmailRaw() && u.email.toLowerCase() === currentEmailRaw().toLowerCase(); });
+    var minister = !!user && user.role === 'Министр' && userMinistry(user) === KEY;
+    if (!isAdmin() && !minister) return;
+    db.requests[i].status = 'Принята';
+    saveDB(db, refreshAll);
+  });
+}
+function rejectRequest(i) {
+  loadDB(function(db) {
+    if (!db.requests[i]) return;
+    var user = db.users.find(function(u) { return currentEmailRaw() && u.email.toLowerCase() === currentEmailRaw().toLowerCase(); });
+    var minister = !!user && user.role === 'Министр' && userMinistry(user) === KEY;
+    if (!isAdmin() && !minister) return;
+    db.requests[i].status = 'Отклонена';
+    saveDB(db, refreshAll);
+  });
+}
+function deleteRequest(i) {
+  if (!isAdmin()) return;
+  loadDB(function(db) {
+    if (db.requests[i] && confirm('Удалить заявку?')) {
+      db.requests.splice(i, 1);
+      saveDB(db, refreshAll);
+    }
+  });
+}
+
+// --- Прочее ---
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function logout() {
+  localStorage.removeItem('ecoEmail');
+  window.location.href = 'index.html';
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(function(m) { m.classList.remove('open'); });
+  }
+});
+</script>
+
+</body>
+</html>

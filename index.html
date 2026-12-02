@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Совет министров школы №32</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; color: #2b3a2d; background: #f4f9f4; line-height: 1.6; }
+
+.school-bar { background: #0d3d14; color: #e8f5e9; text-align: center; font-size: 14px; padding: 7px 15px; }
+
+header { background: linear-gradient(135deg, #1b5e20, #2e7d32); padding: 14px 0; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+.header-inner { max-width: 1000px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+.logo { color: #fff; font-size: 21px; font-weight: bold; }
+nav { display: flex; gap: 20px; flex-wrap: wrap; }
+nav a { color: #e8f5e9; text-decoration: none; font-size: 16px; transition: color 0.2s; }
+nav a:hover { color: #aed581; }
+.auth-buttons { display: flex; gap: 10px; align-items: center; }
+.user-greeting { color: #aed581; font-weight: bold; font-size: 15px; }
+.btn-outline { background: transparent; color: #fff; border: 2px solid #aed581; padding: 7px 18px; border-radius: 25px; cursor: pointer; font-size: 15px; font-weight: bold; transition: background 0.2s, color 0.2s; }
+.btn-outline:hover { background: #aed581; color: #1b5e20; }
+.btn-solid { background: #aed581; color: #1b5e20; border: 2px solid #aed581; padding: 7px 18px; border-radius: 25px; cursor: pointer; font-size: 15px; font-weight: bold; transition: transform 0.2s, box-shadow 0.2s; }
+.btn-solid:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+.hero { background: linear-gradient(135deg, #43a047, #66bb6a, #a5d6a7); color: #fff; text-align: center; padding: 90px 20px; }
+.welcome { display: inline-block; background: rgba(255,255,255,0.2); padding: 6px 22px; border-radius: 20px; font-size: 17px; margin-bottom: 18px; }
+.hero h1 { font-size: 42px; margin-bottom: 20px; }
+.hero p { max-width: 640px; margin: 0 auto 30px; font-size: 19px; }
+.hero-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+.btn { display: inline-block; background: #fff; color: #1b5e20; padding: 13px 34px; border: none; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 17px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.2); }
+.btn-join { background: #1b5e20; color: #fff; }
+.hero-leaf { font-size: 44px; margin-top: 28px; letter-spacing: 10px; }
+
+section { max-width: 1000px; margin: 0 auto; padding: 60px 20px; }
+h2 { color: #1b5e20; font-size: 32px; margin-bottom: 20px; text-align: center; }
+h2::after { content: ""; display: block; width: 70px; height: 4px; background: #66bb6a; border-radius: 2px; margin: 12px auto 0; }
+.lead { text-align: center; max-width: 700px; margin: 0 auto 40px; font-size: 18px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 25px; }
+.min-card { background: #fff; border-radius: 16px; padding: 28px 24px; text-align: center; box-shadow: 0 4px 14px rgba(46,125,50,0.12); border-top: 6px solid; transition: transform 0.2s; }
+.min-card:hover { transform: translateY(-6px); }
+.min-card .card-icon { font-size: 44px; margin-bottom: 12px; }
+.min-card h3 { margin-bottom: 10px; font-size: 21px; }
+.min-card p { font-size: 15px; color: #55755a; margin-bottom: 16px; }
+.min-card a { font-weight: bold; text-decoration: none; font-size: 15px; }
+.min-card a:hover { text-decoration: underline; }
+
+.card { background: #fff; border-radius: 16px; padding: 30px 25px; text-align: center; box-shadow: 0 4px 14px rgba(46,125,50,0.12); }
+.card-icon { font-size: 46px; margin-bottom: 15px; }
+.card h3 { color: #2e7d32; margin-bottom: 12px; }
+
+.mission-bg { background: linear-gradient(135deg, #e8f5e9, #dcedc8); border-radius: 20px; max-width: 1000px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; text-align: center; }
+.stat-number { font-size: 40px; font-weight: bold; color: #1b5e20; }
+.stat-text { margin-top: 8px; color: #33691e; }
+
+.tips-list { list-style: none; max-width: 640px; margin: 0 auto; }
+.tips-list li { background: #fff; margin-bottom: 14px; padding: 16px 22px; border-radius: 12px; border-left: 5px solid #66bb6a; box-shadow: 0 2px 8px rgba(46,125,50,0.08); }
+
+.contacts { text-align: center; font-size: 18px; }
+.contacts p { margin-bottom: 10px; }
+.contacts span { font-weight: bold; color: #2e7d32; }
+.contacts a { color: #2e7d32; font-weight: bold; text-decoration: none; }
+.contacts a:hover { text-decoration: underline; }
+
+footer { background: linear-gradient(135deg, #1b5e20, #2e7d32); color: #e8f5e9; text-align: center; padding: 25px 20px; margin-top: 30px; }
+
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; justify-content: center; align-items: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: #fff; border-radius: 18px; padding: 35px 30px; width: 90%; max-width: 400px; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto; }
+.modal h3 { color: #1b5e20; margin-bottom: 5px; font-size: 24px; }
+.modal .modal-sub { color: #55755a; margin-bottom: 20px; font-size: 15px; }
+.modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 24px; cursor: pointer; color: #7a9a7e; }
+.modal input, .modal select { width: 100%; padding: 12px 14px; margin-bottom: 14px; border: 1.5px solid #c8e6c9; border-radius: 10px; font-size: 15px; outline: none; font-family: inherit; background: #fff; }
+.modal input:focus, .modal select:focus { border-color: #43a047; }
+.pass-wrap { position: relative; }
+.pass-wrap input { padding-right: 46px; }
+.pass-eye { position: absolute; right: 6px; top: 5px; background: none; border: none; cursor: pointer; font-size: 20px; line-height: 1; padding: 6px; opacity: 0.65; }
+.pass-eye:hover { opacity: 1; }
+.modal .btn-full { width: 100%; text-align: center; }
+.modal-switch { text-align: center; margin-top: 16px; font-size: 14px; color: #55755a; }
+.modal-switch a { color: #2e7d32; font-weight: bold; cursor: pointer; }
+.modal-error { color: #b71c1c; font-size: 14px; margin-bottom: 12px; text-align: center; min-height: 18px; }
+.hidden { display: none !important; }
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: 30px; }
+  .header-inner { justify-content: center; text-align: center; }
+  nav { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="school-bar">🏫 МБОУ «Школа №32» · г. Севастополь · Ученическое самоуправление</div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">🏫 Совет министров школы №32</div>
+    <nav>
+      <a href="#home">Главная</a>
+      <a href="#ministries">Министерства</a>
+      <a href="#about">О нас</a>
+      <a href="#tips">Советы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="auth-buttons" id="authButtons">
+      <button class="btn-outline" onclick="openModal('loginModal')">Войти</button>
+      <button class="btn-solid" onclick="openModal('registerModal')">Зарегистрироваться</button>
+    </div>
+    <div class="auth-buttons hidden" id="userButtons">
+      <span class="user-greeting" id="userName"></span>
+      <button class="btn-outline" onclick="logout()">Выйти</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="welcome">Добро пожаловать!</div>
+  <h1>Совет министров<br>школы №32</h1>
+  <p>Это ученическое самоуправление нашей школы: шесть министерств, и у каждого — своё важное дело. Выберите то, что вам ближе, и присоединяйтесь!</p>
+  <div class="hero-buttons">
+    <a href="#ministries" class="btn">Выбрать министерство</a>
+    <button class="btn btn-join" onclick="openModal('registerModal')">Присоединиться</button>
+  </div>
+  <div class="hero-leaf">🌿⚽📺🧒📋🎭</div>
+</section>
+
+<section id="ministries">
+  <h2>Наши министерства</h2>
+  <p class="lead">Шесть министерств — шесть направлений работы. Нажмите на карточку, чтобы перейти на страницу министерства: там его участники, календарь и заявки.</p>
+  <div class="cards">
+    <div class="min-card" style="border-top-color:#2e7d32;">
+      <div class="card-icon">🌿</div>
+      <h3 style="color:#2e7d32;">Экология</h3>
+      <p>Сбор макулатуры, сортировка отходов, субботники и озеленение школы.</p>
+      <a style="color:#2e7d32;" href="ministry.html?m=eco">Перейти →</a>
+    </div>
+    <div class="min-card" style="border-top-color:#e65100;">
+      <div class="card-icon">⚽</div>
+      <h3 style="color:#e65100;">Спорт</h3>
+      <p>Спортивные турниры, соревнования между классами и дни здоровья.</p>
+      <a style="color:#e65100;" href="ministry.html?m=sport">Перейти →</a>
+    </div>
+    <div class="min-card" style="border-top-color:#6a1b9a;">
+      <div class="card-icon">📺</div>
+      <h3 style="color:#6a1b9a;">Медиа</h3>
+      <p>Школьная газета, фото и видео, освещение событий и соцсети школы.</p>
+      <a style="color:#6a1b9a;" href="ministry.html?m=media">Перейти →</a>
+    </div>
+    <div class="min-card" style="border-top-color:#d81b60;">
+      <div class="card-icon">🧒</div>
+      <h3 style="color:#d81b60;">Малыш</h3>
+      <p>Помощь младшим классам: игры, праздники и наставничество.</p>
+      <a style="color:#d81b60;" href="ministry.html?m=baby">Перейти →</a>
+    </div>
+    <div class="min-card" style="border-top-color:#1565c0;">
+      <div class="card-icon">📋</div>
+      <h3 style="color:#1565c0;">Порядок</h3>
+      <p>Организация дежурства, чистота в школе и порядок на переменах.</p>
+      <a style="color:#1565c0;" href="ministry.html?m=order">Перейти →</a>
+    </div>
+    <div class="min-card" style="border-top-color:#b71c1c;">
+      <div class="card-icon">🎭</div>
+      <h3 style="color:#b71c1c;">Культура</h3>
+      <p>Концерты, творческие вечера, школьные праздники и конкурсы.</p>
+      <a style="color:#b71c1c;" href="ministry.html?m=culture">Перейти →</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>О нас</h2>
+  <p class="lead">Совет министров школы №32 — это ученическое самоуправление, где ребята сами организуют жизнь школы: от субботников до концертов. Каждое министерство отвечает за своё направление, а вместе мы делаем школу лучше.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🤝</div>
+      <h3>Свои решения</h3>
+      <p>Ученики сами придумывают и проводят дела: праздники, турниры, акции.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <h3>Своя роль</h3>
+      <p>Каждый может найти дело по душе — от спорта до творчества.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌟</div>
+      <h3>Реальная польза</h3>
+      <p>Наши инициативы видит вся школа — и они правда работают.</p>
+    </div>
+  </div>
+</section>
+
+<section id="mission" class="mission-bg">
+  <h2>Наша миссия</h2>
+  <p class="lead">Сделать школу №32 самым активным и дружным местом города: показать, что ученики могут сами создавать хорошие события и менять школу к лучшему. Каждый маленький шаг — большой вклад.</p>
+  <div class="stats">
+    <div>
+      <div class="stat-number">6</div>
+      <div class="stat-text">министерств работают в школе</div>
+    </div>
+    <div>
+      <div class="stat-number">100+</div>
+      <div class="stat-text">учеников участвуют в делах</div>
+    </div>
+    <div>
+      <div class="stat-number">25</div>
+      <div class="stat-text">деревьев посажено на пришкольном участке</div>
+    </div>
+  </div>
+</section>
+
+<section id="tips">
+  <h2>Полезные привычки</h2>
+  <ul class="tips-list">
+    <li>🛍️ Берите с собой многоразовую сумку вместо пакета</li>
+    <li>🚰 Носите бутылку для воды — так меньше пластика</li>
+    <li>💡 Выключайте свет, выходя из класса и дома</li>
+    <li>🚲 Гуляйте или ездите на велосипеде на короткие расстояния</li>
+    <li>📝 Используйте бумагу с двух сторон</li>
+    <li>🍎 Не выбрасывайте еду: планируйте покупки заранее</li>
+  </ul>
+</section>
+
+<section id="contacts">
+  <h2>Контакты</h2>
+  <div class="contacts">
+    <p>Хотите присоединиться к самоуправлению или задать вопрос? Пишите!</p>
+    <p><span>👤</span> Заместитель министра — Миронов Артём Владимирович</p>
+    <p><span>📧</span> <a href="mailto:mironovartem6811@gmail.com">mironovartem6811@gmail.com</a></p>
+    <p><span>📞</span> <a href="tel:+79786537717">+7 (978) 653-77-17</a></p>
+    <p><span>📍</span> МБОУ «Школа №32», г. Севастополь</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 Совет министров школы №32 · Зам. министра: Миронов Артём Владимирович · Сделано с заботой о школе 🌍
+</footer>
+
+<!-- Модальное окно: Вход -->
+<div class="modal-overlay" id="loginModal" onclick="closeOnOverlay(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <h3>Вход в аккаунт</h3>
+    <p class="modal-sub">Рады видеть вас снова!</p>
+    <div class="modal-error" id="loginError"></div>
+    <form onsubmit="doLogin(event)">
+      <input type="email" id="loginEmail" placeholder="Ваша почта" required>
+      <div class="pass-wrap">
+        <input type="password" id="loginPassword" placeholder="Пароль" required>
+        <button type="button" class="pass-eye" onclick="togglePass('loginPassword', this)" title="Показать/скрыть пароль">👁</button>
+      </div>
+      <button type="submit" class="btn btn-full">Войти</button>
+    </form>
+    <p class="modal-switch">Нет аккаунта? <a onclick="switchModal('loginModal', 'registerModal')">Зарегистрироваться</a></p>
+  </div>
+</div>
+
+<!-- Модальное окно: Регистрация -->
+<div class="modal-overlay" id="registerModal" onclick="closeOnOverlay(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
+    <h3>Регистрация</h3>
+    <p class="modal-sub">Выберите министерство и присоединяйтесь!</p>
+    <div class="modal-error" id="regError"></div>
+    <form onsubmit="startRegistration(event)">
+      <input type="text" id="regName" placeholder="Имя и фамилия" required>
+      <input type="text" id="regClass" placeholder="Ваш класс (например, 7А)" required>
+      <select id="regMinistry" required>
+        <option value="">— выберите министерство —</option>
+        <option value="eco">🌿 Экология</option>
+        <option value="sport">⚽ Спорт</option>
+        <option value="media">📺 Медиа</option>
+        <option value="baby">🧒 Малыш</option>
+        <option value="order">📋 Порядок</option>
+        <option value="culture">🎭 Культура</option>
+      </select>
+      <input type="email" id="regEmail" placeholder="Ваша почта (email)" required>
+      <div class="pass-wrap">
+        <input type="password" id="regPassword" placeholder="Придумайте пароль" required>
+        <button type="button" class="pass-eye" onclick="togglePass('regPassword', this)" title="Показать/скрыть пароль">👁</button>
+      </div>
+      <button type="submit" class="btn btn-full">Зарегистрироваться</button>
+    </form>
+    <p class="modal-switch">Уже есть аккаунт? <a onclick="switchModal('registerModal', 'loginModal')">Войти</a></p>
+  </div>
+</div>
+
+<!-- Модальное окно: Спасибо -->
+<div class="modal-overlay" id="thanksModal">
+  <div class="modal" style="text-align:center;">
+    <h3>Готово! 🌿</h3>
+    <p class="modal-sub" id="thanksText">Готово!</p>
+    <button class="btn btn-full" id="thanksBtn" onclick="closeModal('thanksModal'); window.location.href='ministry.html?m=' + (localStorage.getItem('ecoMinistry') || 'eco');">Перейти в моё министерство</button>
+  </div>
+</div>
+
+<script src="db.js"></script>
+<script>
+var ADMIN_EMAIL = 'mironovartem6811@gmail.com';
+
+function currentEmail() { return localStorage.getItem('ecoEmail'); }
+function isAdmin() { return !!currentEmail() && currentEmail().toLowerCase() === ADMIN_EMAIL; }
+
+function togglePass(id, btn) {
+  var inp = document.getElementById(id);
+  if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
+  else { inp.type = 'password'; btn.textContent = '👁'; }
+}
+
+document.addEventListener('DOMContentLoaded', refreshUI);
+
+function refreshUI() {
+  loadDB(function(db) {
+    var email = currentEmail();
+    var authButtons = document.getElementById('authButtons');
+    var userButtons = document.getElementById('userButtons');
+    if (email) {
+      var user = db.users.find(function(u) { return u.email.toLowerCase() === email.toLowerCase(); });
+      authButtons.classList.add('hidden');
+      userButtons.classList.remove('hidden');
+      document.getElementById('userName').textContent = (isAdmin() ? '👑 ' : '🌿 ') + (user ? user.name : '');
+    } else {
+      authButtons.classList.remove('hidden');
+      userButtons.classList.add('hidden');
+    }
+  });
+}
+
+// --- Регистрация: аккаунт создаётся сразу ---
+function startRegistration(event) {
+  event.preventDefault();
+  var name = document.getElementById('regName').value.trim();
+  var cls = document.getElementById('regClass').value.trim();
+  var ministry = document.getElementById('regMinistry').value;
+  var email = document.getElementById('regEmail').value.trim();
+  var password = document.getElementById('regPassword').value;
+  var errorBox = document.getElementById('regError');
+  errorBox.textContent = '';
+  if (password.length < 4) { errorBox.textContent = 'Пароль должен быть не короче 4 символов.'; return; }
+  if (!ministry) { errorBox.textContent = 'Выберите министерство.'; return; }
+  loadDB(function(db) {
+    if (db.users.some(function(u) { return u.email.toLowerCase() === email.toLowerCase(); })) {
+      errorBox.textContent = 'Аккаунт с такой почтой уже зарегистрирован. Войдите.';
+      return;
+    }
+    var isAdminAccount = email.toLowerCase() === ADMIN_EMAIL;
+    hashPassword(password, function(hash) {
+      db.users.push({
+        name: name, class: cls, ministry: ministry, email: email, password: hash,
+        role: isAdminAccount ? 'Заместитель министра' : 'Участник',
+        status: isAdminAccount ? 'Активный' : 'Кандидат'
+      });
+      saveDB(db, function() {
+        localStorage.setItem('ecoEmail', email);
+        localStorage.setItem('ecoMinistry', ministry);
+        closeModal('registerModal');
+        refreshUI();
+        document.getElementById('thanksText').textContent = 'Аккаунт создан! Добро пожаловать, ' + name + '.';
+        document.getElementById('thanksBtn').textContent = 'Перейти в моё министерство';
+        openModal('thanksModal');
+      });
+    });
+  });
+}
+
+// --- Вход ---
+function doLogin(event) {
+  event.preventDefault();
+  var email = document.getElementById('loginEmail').value.trim();
+  var password = document.getElementById('loginPassword').value;
+  var errorBox = document.getElementById('loginError');
+  errorBox.textContent = '';
+  loadDB(function(db) {
+    var user = db.users.find(function(u) { return u.email.toLowerCase() === email.toLowerCase(); });
+    // Если аккаунт админа удалён при чистке — пересоздаём его при входе
+    if (!user && email.toLowerCase() === ADMIN_EMAIL) {
+      user = {
+        name: 'Миронов Артём Владимирович', class: '', ministry: 'eco',
+        email: email, password: '', role: 'Заместитель министра', status: 'Активный'
+      };
+      db.users.push(user);
+    }
+    if (!user) { errorBox.textContent = 'Аккаунт с такой почтой не найден.'; return; }
+    hashPassword(password, function(hash) {
+      // Пароль не установлен (аккаунт пересоздан после чистки) — устанавливаем его сейчас
+      if (!user.password) {
+        user.password = hash;
+        saveDB(db, function() {
+          localStorage.setItem('ecoEmail', user.email);
+          localStorage.setItem('ecoMinistry', user.ministry || 'eco');
+          closeModal('loginModal');
+          refreshUI();
+          document.getElementById('thanksText').textContent = 'Вы вошли в аккаунт администратора! Пароль сохранён.';
+          document.getElementById('thanksBtn').textContent = 'Перейти в моё министерство';
+          openModal('thanksModal');
+        });
+        return;
+      }
+      if (user.password !== hash && user.password !== 's:' + password) { errorBox.textContent = 'Неверный пароль.'; return; }
+      localStorage.setItem('ecoEmail', user.email);
+      localStorage.setItem('ecoMinistry', user.ministry || 'eco');
+      closeModal('loginModal');
+      refreshUI();
+      document.getElementById('thanksText').textContent = 'Вы вошли в аккаунт!';
+      document.getElementById('thanksBtn').textContent = 'Перейти в моё министерство';
+      openModal('thanksModal');
+    });
+  });
+}
+
+// --- Модальные окна ---
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function switchModal(fromId, toId) {
+  document.getElementById(fromId).querySelector('.modal-error').textContent = '';
+  closeModal(fromId);
+  openModal(toId);
+}
+function closeOnOverlay(event) {
+  if (event.target.classList.contains('modal-overlay')) {
+    event.target.classList.remove('open');
+  }
+}
+function logout() {
+  localStorage.removeItem('ecoEmail');
+  refreshUI();
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(function(m) { m.classList.remove('open'); });
+  }
+});
+</script>
+
+</body>
+</html>
